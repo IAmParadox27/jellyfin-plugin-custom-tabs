@@ -1484,10 +1484,31 @@ if (typeof window.customTabsPlugin == 'undefined') {
                 }
             });
 
-            const after = Array.from(row.children).slice(Array.prototype.indexOf.call(row.children, top) + 1)
-                .filter((el) => el.tagName !== 'STYLE' && el.tagName !== 'SCRIPT');
-            if (after.length) {
-                row.appendChild(top);
+            // The user menu goes after the last item on the header's top row.
+            // Some pages get a second row in the header (e.g. another plugin's
+            // breadcrumb trail, "Shows / Series / Season"), which the user
+            // menu must stay above, so the end of the toolbar is not enough.
+            const shown = (el) => el !== top && el.tagName !== 'STYLE' && el.tagName !== 'SCRIPT'
+                && el.getClientRects().length > 0;
+            const others = Array.from(row.children).filter(shown);
+            const menuButton = others.find((el) => this.isHeaderMenuButton(el));
+            const reference = menuButton || others[0];
+            if (reference) {
+                const line = reference.getBoundingClientRect();
+                const onTopRow = (el) => {
+                    const box = el.getBoundingClientRect();
+                    return box.top < line.bottom && box.bottom > line.top;
+                };
+                const last = others.slice().reverse().find(onTopRow);
+                if (last) {
+                    let previous = top.previousElementSibling;
+                    while (previous && !shown(previous)) {
+                        previous = previous.previousElementSibling;
+                    }
+                    if (previous !== last) {
+                        last.after(top);
+                    }
+                }
             }
             top.classList.add('customTabsPinnedRight');
             this.mirrorHeaderInset(row, userMenu);
