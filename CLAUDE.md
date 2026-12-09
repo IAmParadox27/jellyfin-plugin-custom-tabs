@@ -32,7 +32,7 @@ IFS=. read -r a b c _ <<< "$latest"
 V="$a.$b.$c.$((100 + $(git rev-list --count HEAD)))"
 dotnet publish src/Jellyfin.Plugin.CustomTabs/Jellyfin.Plugin.CustomTabs.csproj -c Release -o <scratch>/dist -p:JellyfinVersion=12.0.0 \
   -p:Version=$V -p:AssemblyVersion=$V -p:FileVersion=$V
-(cd <scratch>/dist && zip -X <scratch>/custom-tabs_$V-test.zip Jellyfin.Plugin.CustomTabs.dll Newtonsoft.Json.dll)
+(cd <scratch>/dist && zip -X <scratch>/custom-tabs_$V-test.zip Jellyfin.Plugin.CustomTabs.dll)
 ```
 
 Build into a scratch folder, not the repository, and send the zip from a folder the maintainer can open.

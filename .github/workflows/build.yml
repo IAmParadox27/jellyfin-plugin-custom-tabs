@@ -64,15 +64,16 @@ jobs:
           -p:FileVersion="$VERSION"
 
       # The DLLs sit at the top of the zip: Jellyfin's plugin installer extracts them into its own folder.
-      # Newtonsoft.Json ships with the plugin, which uses it, in case the server doesn't provide it.
+      # Only the plugin DLL ships. A bundled Newtonsoft.Json would be a second copy, and File Transformation refuses
+      # objects made with it.
       - name: Package
         shell: bash
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
           mkdir -p package
-          cp dist/Jellyfin.Plugin.CustomTabs.dll dist/Newtonsoft.Json.dll package/
-          (cd package && zip -X "../custom-tabs_${VERSION}.zip" Jellyfin.Plugin.CustomTabs.dll Newtonsoft.Json.dll)
+          cp dist/Jellyfin.Plugin.CustomTabs.dll package/
+          (cd package && zip -X "../custom-tabs_${VERSION}.zip" Jellyfin.Plugin.CustomTabs.dll)
           unzip -l "custom-tabs_${VERSION}.zip"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
