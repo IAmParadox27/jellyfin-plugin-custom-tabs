@@ -1,0 +1,12 @@
+[
+  {
+    "guid": "fbacd0b6-fd46-4a05-b0a4-2045d6a135b0",
+    "name": "Custom Tabs",
+    "description": "Add custom tabs, reorder all tabs, and change tab icons in the top bar of the Jellyfin web client. Requires the File Transformation plugin.",
+    "overview": "Add, reorder and restyle tabs in the Jellyfin web client.",
+    "owner": "kylerobi",
+    "category": "General",
+    "imageUrl": "https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-custom-tabs/main/src/logo.png",
+    "versions": []
+  }
+]

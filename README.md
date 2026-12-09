@@ -31,7 +31,11 @@ The plugin has been inspired by, and makes use of the work done by, <a href="htt
     - File Transformation (https://github.com/IAmParadox27/jellyfin-plugin-file-transformation) at least v2.2.1.0
 
 ### Installation
-1. Add `https://www.iamparadox.dev/jellyfin/plugins/manifest.json` to your plugin repositories.
+1. In Jellyfin, open **Dashboard → Plugins → Repositories**, click **+**, and add:
+   - Name: `KyleRobi`
+   - URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json`
+
+   This one repository lists all of my Jellyfin plugins. It offers Custom Tabs for **Jellyfin 12**. On Jellyfin 10.10 or 10.11, add the original author's repository instead: `https://www.iamparadox.dev/jellyfin/plugins/manifest.json`
 2. Install `Custom Tabs` from the Catalogue.
 3. Restart Jellyfin.
 4. In the admin dashboard, head to the "My Plugins" page and select "Custom Tabs"
